@@ -1,0 +1,17 @@
+name: Build Victory i7-3770
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compilar victory.exe para ivybridge
+        run: cargo build --release --package victory
+      - name: Upload do victory.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: victory-i7-3770
+          path: target/release/victory.exe
